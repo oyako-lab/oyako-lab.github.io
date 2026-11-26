@@ -1,0 +1,399 @@
+/* 親の画面（おとな）— キラキラじまと同じ家族の、落ち着いた版
+   手本：Nintendo みまもり（明るい地・上にキャラの帯・大きい数字）、GoHenry（色の大きい箱のカード）、Revolut（大きい数字1つ＋次に起きること、丸い色のボタン）
+   決まり：縁取りの文字・光の筋・紙ふぶきは使わない。紺 #1E2A4A は文字だけ。本文16px以上、数字28px以上
+   iPad 横：左に丸いタブの列。スマホ縦（と低い横画面）：下にタブ */
+.adult{--ink:#1E2A4A;--ink2:#46527A;--mut:#66718C;--line:#DCE7F3;--card:#fff;--sky:#EAF6FF;--cream:#FFF8E6;
+  --blue:#1A73CF;--blue-d:#0F4F94;--green:#2E8A0E;--green-d:#1F5C09;--red:#C62E2E;
+  --c-tsukau:#FF9600;--c-tameru:#1E9BF0;--c-fuyasu:#4CBF1A;--c-wakeru:#B65CF0;
+  position:fixed;inset:0;z-index:100;font-family:"M PLUS Rounded 1c","Rounded Mplus 1c",sans-serif;color:var(--ink);
+  -webkit-text-size-adjust:100%;text-size-adjust:100%}
+.adult[hidden]{display:none}
+body.adult-on #stage{visibility:hidden}
+body.adult-on{background:#EAF6FF}
+.adult *{box-sizing:border-box}
+.adult p,.adult small,.adult b,.adult span,.adult h1,.adult h3,.adult li,.adult .ik-say{user-select:text;-webkit-user-select:text}
+.adult input,.adult textarea,.adult select{user-select:text;-webkit-user-select:text;font-family:inherit;color:var(--ink)}
+.adult img{display:inline-block;vertical-align:middle}
+.adult button{font-family:inherit;color:inherit;cursor:pointer}
+.adult button:focus-visible,.adult label.a-btn:focus-within,.adult input:focus-visible,.adult textarea:focus-visible,.adult summary:focus-visible{outline:3px solid #FFB800;outline-offset:2px}
+.adult .vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0 0 0 0)}
+.adult .mut{color:var(--mut)}
+
+/* ---------- 地と枠 ---------- */
+.adult .parentscr{position:absolute;inset:0;background:
+  radial-gradient(1200px 300px at 70% -120px,rgba(255,255,255,.9),transparent 70%),
+  linear-gradient(180deg,#CFEBFF 0,#EAF6FF 220px,#F4FAFF 60%,#FFF8E6 100%);overflow:hidden}
+.a-top{position:absolute;left:0;right:0;top:0;height:96px;display:flex;align-items:center;gap:12px;padding:0 20px 0 18px;
+  background:linear-gradient(#7CCBFF,#B6E6FF);box-shadow:inset 0 -3px 0 rgba(255,255,255,.6),0 4px 16px rgba(30,90,160,.12);z-index:3}
+.a-deco{position:relative;width:96px;height:96px;flex:none}
+.a-isle{position:absolute;left:4px;top:30px;width:64px;height:64px;opacity:.95}
+.a-deco .piyo{position:absolute;width:62px;height:62px;left:36px;top:18px}
+.a-title{min-width:0}
+.a-title h1{font:800 26px/1.15 "M PLUS Rounded 1c",sans-serif;color:var(--ink);white-space:nowrap}
+.a-date{font:700 15px/1.2 "M PLUS Rounded 1c",sans-serif;color:#24507E}
+.a-sp{flex:1}
+.a-chip{display:flex;align-items:center;gap:8px;height:52px;padding:0 16px 0 6px;border-radius:9999px;background:rgba(255,255,255,.88);
+  box-shadow:0 2px 0 rgba(15,79,148,.18);font:700 16px/1 "M PLUS Rounded 1c",sans-serif;white-space:nowrap}
+.a-chip img{width:40px;height:40px;border-radius:50%;background:#EAF6FF}
+.a-big{padding:0 16px}
+.a-big b{font:900 20px/1 "M PLUS Rounded 1c",sans-serif;color:var(--blue)}
+.a-big.on{background:#FFF3C4;box-shadow:0 0 0 2px #FFB800 inset,0 2px 0 rgba(122,59,0,.2)}
+.a-back{display:flex;align-items:center;gap:8px;height:56px;padding:0 22px 0 8px;border-radius:9999px;background:linear-gradient(#FFE14D,#FFC21A);
+  box-shadow:0 3px 0 #C77A00;font:800 17px/1 "M PLUS Rounded 1c",sans-serif;color:#5A2D0C;white-space:nowrap}
+.a-back img{width:44px;height:44px}
+.a-back:active,.a-chip:active{transform:translateY(2px);box-shadow:none}
+
+/* 左の丸いタブ */
+.a-rail{position:absolute;left:0;top:96px;bottom:0;width:120px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 0;z-index:2;overflow:auto}
+.adult .p-tab{position:relative;flex:none;width:108px;height:auto;min-height:104px;padding:6px 2px;border:0;border-radius:24px;background:none;
+  display:flex;flex-direction:column;align-items:center;gap:6px;font:700 15px/1.2 "M PLUS Rounded 1c",sans-serif;color:var(--ink2)}
+.adult .p-tab .ti{position:relative;width:68px;height:68px;border-radius:50%;background:rgba(255,255,255,.65);display:flex;align-items:center;justify-content:center;
+  box-shadow:0 3px 0 rgba(30,90,160,.12);transition:transform .12s}
+.adult .p-tab .ti img{width:44px;height:44px}
+.adult .p-tab .tl{text-align:center;word-break:keep-all;line-break:strict}
+.adult .p-tab.on{background:none;color:var(--ink);border:0}
+.adult .p-tab.on .ti{background:#fff;box-shadow:0 0 0 3px var(--blue),0 5px 0 rgba(15,79,148,.35);transform:scale(1.05)}
+.adult .p-tab:active .ti{transform:scale(.94)}
+.a-badge{position:absolute;right:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#FF5A5A;border:3px solid #fff}
+
+.a-main{position:absolute;left:120px;right:0;top:96px;bottom:0;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:20px 24px 48px 8px}
+.a-inner{max-width:880px}
+
+/* ---------- カード・文字 ---------- */
+.adult .a-card{background:var(--card);border-radius:24px;padding:20px 22px;margin-bottom:16px;
+  box-shadow:0 1px 0 rgba(30,42,74,.04),0 8px 28px rgba(30,80,150,.09)}
+.adult .a-card h3{display:flex;align-items:center;gap:10px;font:800 21px/1.3 "M PLUS Rounded 1c",sans-serif;margin-bottom:10px}
+.adult .a-card h3 img{width:36px;height:36px}
+.adult .a-card p{font:500 17px/1.7 "M PLUS Rounded 1c",sans-serif;margin:4px 0}
+.adult .a-card p.mut{font-size:16px}
+.a-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}
+
+/* ボタン：丸い・色つき・下に3pxの影・つやなし */
+.adult .a-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:0 24px;border-radius:9999px;border:0;
+  font:800 18px/1.25 "M PLUS Rounded 1c",sans-serif;text-align:center;transition:transform 70ms,box-shadow 70ms}
+.adult .a-btn img{width:30px;height:30px}
+.adult .a-btn:active{transform:translateY(3px);box-shadow:none!important}
+.adult .a-btn.blue{background:var(--blue);color:#fff;box-shadow:0 3px 0 var(--blue-d)}
+.adult .a-btn.green{background:var(--green);color:#fff;box-shadow:0 3px 0 var(--green-d)}
+.adult .a-btn.ghost{background:#fff;color:var(--ink);box-shadow:0 0 0 2px #C9D8EA inset,0 3px 0 #C9D8EA}
+.adult .a-btn.soft{background:#F2F6FB;color:var(--ink2);box-shadow:0 0 0 2px #DCE5F0 inset}
+.adult .a-btn.danger{background:#FFF1F1;color:#A32020;box-shadow:0 0 0 2px #F2B9B9 inset,0 3px 0 #F2B9B9}
+.adult .a-btn.sm{min-height:44px;padding:0 16px;font-size:16px}
+.adult .a-btn[disabled]{opacity:.45}
+.a-tag{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:9999px;background:#EEF3FA;color:var(--ink2);font:700 15px/1.3 "M PLUS Rounded 1c",sans-serif}
+.a-tag.ok{background:#DFF5D0;color:#1F4D0A}
+.a-tag.warn{background:#FFF0C2;color:#7A3B00}
+.a-tag.btnlike{min-height:44px;padding:0 16px;border:0;font-size:16px;box-shadow:0 0 0 2px #DCE5F0 inset}
+
+/* 結果の知らせ：成功は緑、うまくいかない時は赤。上にとまって、次に押すまで消えない */
+.adult .p-flash{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;margin:0 0 14px;max-width:880px;padding:14px 18px;border-radius:18px;
+  font:700 17px/1.5 "M PLUS Rounded 1c",sans-serif;box-shadow:0 6px 18px rgba(30,80,150,.15);animation:a-in .25s ease-out}
+.adult .p-flash img{width:34px;height:34px;flex:none}
+.adult .p-flash{cursor:pointer}
+.adult .p-flash .x{margin-left:auto;flex:none;font:800 20px/1 "M PLUS Rounded 1c",sans-serif;opacity:.6;padding:4px 6px}
+.adult .p-flash.ok{background:#E3F7D6;color:#1F4D0A;border:2px solid #6CC24A}
+.adult .p-flash.ng{background:#FFE8E8;color:#9E1C1C;border:2px solid #E46060}
+@keyframes a-in{from{transform:translateY(-6px);opacity:0}to{transform:none;opacity:1}}
+
+/* 知らせの札 */
+.adult .p-note{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 14px;padding:16px 18px;border-radius:22px;border:0;font:500 17px/1.6 "M PLUS Rounded 1c",sans-serif;
+  background:#fff;box-shadow:0 8px 24px rgba(30,80,150,.09)}
+.adult .p-note .n-ic{width:60px;height:60px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;background:#EAF6FF}
+.adult .p-note .n-ic img{width:40px;height:40px}
+.adult .p-note .n-m{flex:1 1 260px;min-width:0}
+.adult .p-note .n-m b{display:block;font:800 19px/1.35 "M PLUS Rounded 1c",sans-serif}
+.adult .p-note .n-m p{margin:2px 0;font-size:17px}
+.adult .p-note .n-m small{display:block;color:var(--mut);font:500 15px/1.5 "M PLUS Rounded 1c",sans-serif}
+.adult .p-note .n-b{display:flex;flex-wrap:wrap;gap:10px;margin-left:auto}
+.adult .p-note.green{background:linear-gradient(90deg,#E9F9DF,#fff 70%);box-shadow:inset 6px 0 0 var(--c-fuyasu),0 8px 24px rgba(30,80,150,.09)}
+.adult .p-note.green .n-ic{background:#D2F3B8}
+.adult .p-note.orange{background:linear-gradient(90deg,#FFF1DA,#fff 70%);box-shadow:inset 6px 0 0 var(--c-tsukau),0 8px 24px rgba(30,80,150,.09)}
+.adult .p-note.orange .n-ic{background:#FFE0B0}
+.adult .p-note.info{background:linear-gradient(90deg,#E4F3FF,#fff 70%);box-shadow:inset 6px 0 0 var(--c-tameru),0 8px 24px rgba(30,80,150,.09)}
+.bxs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.bx{display:inline-flex;align-items:center;gap:6px;padding:5px 12px 5px 6px;border-radius:9999px;font:700 15px/1.3 "M PLUS Rounded 1c",sans-serif}
+.bx img{width:26px;height:26px}
+.bx.tsukau{background:#FFE6C2;color:#5A2D00}.bx.tameru{background:#D6EEFF;color:#08325A}.bx.fuyasu{background:#DFF5D0;color:#173D08}.bx.wakeru{background:#F0DDFF;color:#3A1060}
+.rr .bx{padding:3px 10px}
+
+/* ---------- 今日 ---------- */
+.hero{display:grid;grid-template-columns:auto 1fr;gap:8px 24px;align-items:center}
+.hero .a-row{grid-column:1/-1;margin-top:4px}
+.hero-n{padding-right:8px}
+.k-lab{font:700 16px/1.3 "M PLUS Rounded 1c",sans-serif;color:var(--ink2)}
+.k-big b{font:900 64px/1 "M PLUS Rounded 1c",sans-serif;color:var(--blue)}
+.k-big span{font:800 22px "M PLUS Rounded 1c",sans-serif;margin-left:4px}
+.k-sub{font:500 15px/1.5 "M PLUS Rounded 1c",sans-serif;color:var(--mut);margin-top:4px}
+.hero-b{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-start}
+.bchip{display:flex;flex-direction:column;align-items:center;gap:6px;width:112px;padding:12px 8px;border-radius:22px;font:800 16px "M PLUS Rounded 1c",sans-serif}
+.bchip img{width:64px;height:64px}
+.bchip.kangaeru{background:#FCE0FA;color:#5B1257}.bchip.okane{background:#FFE1EC;color:#6B1238}.bchip.kotoba{background:#D6EEFF;color:#0A3D6B}.bchip.kazu{background:#DFF5D0;color:#1F4D0A}
+.a-empty{display:flex;align-items:center;gap:14px}
+.a-empty .piyo{width:84px;height:84px}
+.a-empty p{font:700 17px/1.6 "M PLUS Rounded 1c",sans-serif;color:var(--ink2)}
+.tl{list-style:none;margin:0;padding:0}
+.tl-i{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.tl-i:last-child{border-bottom:0}
+.tl-t{width:56px;flex:none;font:700 16px "M PLUS Rounded 1c",sans-serif;color:var(--mut)}
+.tl-ic{width:48px;height:48px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;background:#EEF3FA}
+.tl-ic img{width:34px;height:34px}
+.tl-i.kangaeru .tl-ic{background:#FCE0FA}.tl-i.okane .tl-ic{background:#FFE1EC}.tl-i.kotoba .tl-ic{background:#D6EEFF}.tl-i.kazu .tl-ic{background:#DFF5D0}
+.tl-m{display:flex;flex-direction:column;min-width:0}
+.tl-m b{font:800 17px/1.4 "M PLUS Rounded 1c",sans-serif}
+.tl-m small{font:500 15px/1.5 "M PLUS Rounded 1c",sans-serif;color:var(--mut)}
+.adult .a-card p.tip{padding:10px 14px;border-radius:16px;background:#F5F9FE;margin:8px 0}
+.adult .a-card p.tip b{display:block;font-weight:800}
+.md2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.md-col{border-radius:18px;background:#F1F8FF;padding:12px}
+.md-col.ok{background:#FFF7D6}
+.md-h{font:800 16px "M PLUS Rounded 1c",sans-serif;color:var(--ink2);margin-bottom:6px}
+.md-i{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:6px 0;font:700 17px "M PLUS Rounded 1c",sans-serif}
+.md-i img{width:40px;height:40px}
+.md-i small{display:block;font:500 14px "M PLUS Rounded 1c",sans-serif;color:var(--mut)}
+.md-i .a-btn{margin-left:auto}
+.alb{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.alb-i{display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:20px;background:#F5F9FE;border:2px solid #E3EDF8}
+.alb-ims{display:flex;gap:6px}
+.alb-ims img{width:48px;height:48px}
+.alb-t{display:flex;flex-direction:column}
+.alb-t small{font:700 14px "M PLUS Rounded 1c",sans-serif;color:var(--mut)}
+.alb-t b{font:800 17px/1.4 "M PLUS Rounded 1c",sans-serif}
+.alb-t span{font:500 15px/1.5 "M PLUS Rounded 1c",sans-serif;color:var(--ink2)}
+.alb-b{display:flex;flex-wrap:wrap;gap:8px}
+
+/* ---------- おこづかい帳 ---------- */
+.boxes4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+.boxcard{position:relative;display:flex;flex-direction:column;gap:2px;padding:14px 16px 16px;border-radius:24px;min-height:150px;overflow:hidden;
+  box-shadow:0 4px 0 rgba(0,0,0,.08),0 10px 24px rgba(30,80,150,.12)}
+.boxcard::after{content:"";position:absolute;right:-30px;bottom:-40px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.22)}
+.boxcard .bi{width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center;margin-bottom:6px}
+.boxcard .bi img{width:42px;height:42px}
+.boxcard .bl{font:800 18px/1.2 "M PLUS Rounded 1c",sans-serif}
+.boxcard .ba{font:900 32px/1.15 "M PLUS Rounded 1c",sans-serif;letter-spacing:-.01em;white-space:nowrap}
+.boxcard.tsukau{background:linear-gradient(160deg,#FFD38A,#FFAE3D);color:#4A2200}
+.boxcard.tameru{background:linear-gradient(160deg,#A9E1FF,#5CC0F7);color:#08325A}
+.boxcard.fuyasu{background:linear-gradient(160deg,#C4F29A,#86D95A);color:#173D08}
+.boxcard.wakeru{background:linear-gradient(160deg,#EDCFFF,#CF9AF7);color:#3A1060}
+.wk{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.wd{width:34px;height:34px;border-radius:50%;background:#EEF3FA;box-shadow:inset 0 0 0 2px #DCE5F0;display:flex;align-items:center;justify-content:center}
+.wd.w-done{background:#C4F29A;box-shadow:inset 0 0 0 2px #86D95A}
+.wd.w-fruit{background:#E9F9DF;box-shadow:inset 0 0 0 2px #86D95A}
+.wd.w-fruit img{width:24px;height:24px}
+.wd.w-next{background:#fff;box-shadow:inset 0 0 0 3px var(--c-fuyasu)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+.stat{padding:12px 14px;border-radius:18px;background:#F4FAEE}
+.stat small{display:block;font:700 15px/1.3 "M PLUS Rounded 1c",sans-serif;color:var(--ink2)}
+.stat b{display:block;font:900 28px/1.25 "M PLUS Rounded 1c",sans-serif;white-space:nowrap}
+.stat span{display:block;font:500 15px/1.4 "M PLUS Rounded 1c",sans-serif;color:var(--mut)}
+.a-goal{margin-bottom:12px}
+.a-goal-t{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:700 17px "M PLUS Rounded 1c",sans-serif}
+.a-goal-t b{font-weight:800}
+.a-bar{height:16px;border-radius:9999px;background:#E6F2FC;margin-top:8px;overflow:hidden}
+.a-bar i{display:block;height:100%;border-radius:9999px;background:linear-gradient(90deg,#5CC8FF,#1E9BF0)}
+.a-form{display:flex;flex-wrap:wrap;gap:14px;margin-top:8px}
+.a-form label{display:flex;flex-direction:column;gap:6px;font:700 16px "M PLUS Rounded 1c",sans-serif;color:var(--ink2);flex:1 1 220px}
+.a-form.one label{flex-basis:100%}
+.a-form input,.adult .p-ta{width:100%;height:58px;padding:0 16px;border-radius:16px;border:2px solid #C9D8EA;background:#FAFCFF;font:500 20px "M PLUS Rounded 1c",sans-serif}
+.a-form input:focus,.adult .p-ta:focus{border-color:var(--blue);background:#fff;outline:none}
+.a-form input::placeholder,.adult .p-ta::placeholder{color:#A3ADC2}
+.adult .p-imgs{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.adult .p-img{width:76px;height:76px;border-radius:20px;background:#F2F6FB;border:3px solid transparent;display:flex;align-items:center;justify-content:center}
+.adult .p-img img{width:52px;height:52px}
+.adult .p-img.on{border-color:var(--blue);background:#fff;box-shadow:0 3px 0 rgba(15,79,148,.25)}
+.a-boxsel{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 4px}
+.bsel{display:flex;align-items:center;gap:8px;min-height:56px;padding:0 18px 0 8px;border:0;border-radius:9999px;background:#F2F6FB;font:800 17px "M PLUS Rounded 1c",sans-serif;box-shadow:0 0 0 2px #DCE5F0 inset}
+.bsel img{width:36px;height:36px}
+.bsel.on.tsukau{background:#FFE0B0;box-shadow:0 0 0 3px var(--c-tsukau) inset}
+.bsel.on.tameru{background:#D6EEFF;box-shadow:0 0 0 3px var(--c-tameru) inset}
+.bsel.on.fuyasu{background:#DFF5D0;box-shadow:0 0 0 3px var(--c-fuyasu) inset}
+.bsel.on.wakeru{background:#F0DDFF;box-shadow:0 0 0 3px var(--c-wakeru) inset}
+.rl{list-style:none;margin:0;padding:0}
+.rr{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.rr:last-child{border-bottom:0}
+.rr-ic{width:48px;height:48px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;background:#F2F6FB}
+.rr-ic img{width:32px;height:32px}
+.rr.give .rr-ic{background:#FFF3D1}.rr.gift .rr-ic{background:#FFE6F0}.rr.interest .rr-ic{background:#E9F9DF}.rr.spend .rr-ic{background:#FFF0DC}
+.rr-m{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.rr-m b{font:800 18px/1.35 "M PLUS Rounded 1c",sans-serif}
+.rr-m small{font:500 15px/1.5 "M PLUS Rounded 1c",sans-serif;color:var(--mut)}
+.rr .a-btn{flex:none}
+.mutd .rr-m b{color:var(--mut);font-weight:700}
+.a-more{margin-top:12px}
+.a-more summary{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:9999px;background:#F2F6FB;font:700 16px "M PLUS Rounded 1c",sans-serif;color:var(--ink2);cursor:pointer;list-style:none}
+.a-more summary::-webkit-details-marker{display:none}
+.a-more summary::before{content:"▸";margin-right:8px}
+.a-more[open] summary::before{content:"▾"}
+
+/* ---------- 今日の言いかえ（めくるカード：昭和の側はセピア、令和の側は空色） ---------- */
+.adult .iikae{padding:0!important;background:none}
+.adult .ik-pillar{display:inline-flex;align-items:center;gap:8px;padding:6px 16px 6px 8px;border-radius:9999px;background:#fff;font:800 17px "M PLUS Rounded 1c",sans-serif;color:var(--ink2);box-shadow:0 3px 10px rgba(30,80,150,.1)}
+.adult .ik-pillar img{width:32px;height:32px}
+.ik-pair{display:grid;grid-template-columns:1fr 56px 1fr;align-items:stretch;margin-top:14px}
+.adult .ik-old,.adult .ik-new{margin:0;padding:20px 22px;border-radius:26px;display:flex;flex-direction:column;gap:10px}
+.adult .ik-old{background:linear-gradient(170deg,#FBF3E6,#F1E2CB);box-shadow:0 0 0 2px #E7D3B4 inset,0 8px 22px rgba(120,80,30,.12);transform:rotate(-1deg)}
+.adult .ik-new{background:linear-gradient(170deg,#F0F9FF,#D5EDFF);box-shadow:0 0 0 2px #B6DCFA inset,0 8px 22px rgba(30,100,180,.14);transform:rotate(1deg)}
+.adult .ik-lab{align-self:flex-start;padding:5px 14px;border-radius:9999px;font:800 16px/1.3 "M PLUS Rounded 1c",sans-serif}
+.adult .ik-old .ik-lab{background:#8A6239;color:#fff}
+.adult .ik-new .ik-lab{background:var(--blue);color:#fff}
+.adult .ik-say{font:800 24px/1.45 "M PLUS Rounded 1c",sans-serif}
+.adult .ik-old .ik-say{color:#4A3216}
+.adult .ik-why,.adult .ik-fact{font:500 17px/1.7 "M PLUS Rounded 1c",sans-serif;color:#4A4030;margin:0}
+.adult .ik-fact{color:#22405F}
+.ik-fact .a-num{font:900 26px/1 "M PLUS Rounded 1c",sans-serif;color:var(--blue);padding:0 2px}
+.adult .ik-arrow{display:flex;align-items:center;justify-content:center;margin:0;font:900 28px/1 "M PLUS Rounded 1c",sans-serif;color:#fff}
+.ik-arrow span{width:48px;height:48px;border-radius:50%;background:#FFC21A;box-shadow:0 3px 0 #C77A00;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+.adult .ik-q{display:flex;align-items:center;gap:14px;margin-top:20px;padding:18px 22px;border-radius:24px;background:#fff;box-shadow:0 8px 24px rgba(30,80,150,.09);font:800 20px/1.6 "M PLUS Rounded 1c",sans-serif;color:var(--blue-d)}
+.adult .ik-q img{width:48px;height:48px;flex:none}
+
+/* ---------- 時間の設定：丸いつまみ ---------- */
+.adult .p-set{margin-bottom:18px}
+.adult .p-set:last-child{margin-bottom:0}
+.adult .ps-l{font:800 17px/1.5 "M PLUS Rounded 1c",sans-serif;margin:6px 0 8px;color:var(--ink)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:5px;border-radius:9999px;background:#EAF1F9}
+.seg button{min-height:52px;padding:0 22px;border:0;border-radius:9999px;background:none;font:700 17px/1.3 "M PLUS Rounded 1c",sans-serif;color:var(--ink2)}
+.seg button.on{background:#fff;color:var(--blue);font-weight:800;box-shadow:0 0 0 2px var(--blue) inset,0 3px 0 rgba(15,79,148,.2)}
+
+/* ---------- 書き出し ---------- */
+.a-warn{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:16px;background:#FFF7DA}
+.adult .a-card p.a-warn{font-size:16px}
+.a-warn img{width:30px;height:30px;flex:none}
+.a-check{display:inline-flex;align-items:center;gap:10px;min-height:48px;margin-top:8px;font:700 17px "M PLUS Rounded 1c",sans-serif;cursor:pointer}
+.a-check input{width:26px;height:26px;accent-color:var(--blue)}
+.a-file{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:10px 0}
+.a-file label{cursor:pointer}
+.adult .p-ta{height:120px;padding:12px 14px;margin-top:8px;font:500 14px/1.45 ui-monospace,Menlo,monospace;resize:vertical}
+
+/* ---------- 人を選ぶ ---------- */
+.a-whoscr{display:flex;align-items:center;justify-content:center;overflow:auto!important}
+.a-who-in{display:flex;flex-direction:column;align-items:center;padding:28px 16px 40px;margin:auto}
+.a-who-piyo{width:110px;height:110px}
+.adult .p-wt{font:800 32px/1.3 "M PLUS Rounded 1c",sans-serif;margin-top:6px}
+.a-who-sub{font:500 17px/1.6 "M PLUS Rounded 1c",sans-serif;color:var(--ink2);margin-top:4px;text-align:center}
+.adult .p-people{display:flex;flex-wrap:wrap;justify-content:center;gap:20px;margin-top:26px}
+.adult .p-person{width:190px;height:216px;border:0;border-radius:30px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  box-shadow:0 5px 0 rgba(30,80,150,.14),0 12px 28px rgba(30,80,150,.12);font:800 26px "M PLUS Rounded 1c",sans-serif;color:var(--ink);transition:transform 80ms}
+.adult .p-person:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(30,80,150,.14)}
+.pp-i{width:128px;height:128px;border-radius:50%;background:var(--pc);display:flex;align-items:center;justify-content:center}
+.pp-i img{width:96px;height:96px}
+.a-who-back{margin-top:28px}
+.a-lock{font:500 15px "M PLUS Rounded 1c",sans-serif;color:var(--mut);margin-top:14px}
+
+/* ---------- 確認の窓（やさしい色） ---------- */
+.a-dlg-back{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(40,90,150,.32);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);animation:a-fade .18s ease-out}
+@keyframes a-fade{from{opacity:0}to{opacity:1}}
+.a-dlg{width:min(560px,100%);max-height:calc(100% - 8px);overflow:auto;padding:24px 24px 20px;border-radius:30px;background:#FFFDF6;box-shadow:0 0 0 3px #FFE3A3 inset,0 24px 60px rgba(20,50,100,.3);animation:a-pop .22s cubic-bezier(.3,.7,.4,1.3)}
+@keyframes a-pop{from{transform:scale(.94);opacity:0}to{transform:none;opacity:1}}
+.a-dlg-h{display:flex;align-items:center;gap:14px}
+.a-dlg-h img{width:60px;height:60px;flex:none;padding:6px;border-radius:50%;background:#FFF0C2}
+.a-dlg-t{font:800 22px/1.4 "M PLUS Rounded 1c",sans-serif}
+.a-dlg-b{font:500 17px/1.7 "M PLUS Rounded 1c",sans-serif;margin:12px 0 4px;color:var(--ink2)}
+.a-dlg .ps-l{margin-top:12px}
+.a-dlg .quick{margin-top:8px}
+.a-dlg-ng{min-height:0;font:700 16px/1.5 "M PLUS Rounded 1c",sans-serif;color:var(--red);margin-top:6px}
+.a-dlg-ng:empty{display:none}
+.a-dlg-btns{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;margin-top:18px}
+.a-dlg-btns .a-btn{flex:1 1 auto;white-space:nowrap}
+
+/* ---------- 関門（白い板にたねぴよ。後ろの島はぼかす） ---------- */
+.adult .gate{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(14,40,90,.42);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.adult .gate-card{position:relative;left:auto;top:auto;width:min(820px,100%);height:auto;max-height:100%;overflow:auto;display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:28px;padding:28px;
+  border-radius:32px;background:#fff;box-shadow:0 0 0 4px #BFE6FF inset,0 24px 60px rgba(10,30,70,.35);font-family:"M PLUS Rounded 1c",sans-serif;color:var(--ink)}
+.adult .gate-card>div:not(.g-pad){width:auto}
+.adult .g-left{flex:1;min-width:0}
+.g-head{display:flex;align-items:center;gap:14px}
+.g-head .piyo{width:76px;height:76px;flex:none}
+.adult .g-t{font:800 26px/1.3 "M PLUS Rounded 1c",sans-serif}
+.adult .g-q{font:500 18px/1.5 "M PLUS Rounded 1c",sans-serif;margin-top:2px;color:var(--ink2)}
+.adult .g-k{font:800 56px/1.2 "M PLUS Rounded 1c",sans-serif;margin-top:22px;letter-spacing:.04em;text-align:center;color:#24507E}
+.adult .g-in{margin-top:16px;height:80px;border-radius:20px;border:3px solid #C9D8EA;background:#FAFCFF;font:800 48px/74px "M PLUS Rounded 1c",sans-serif;text-align:center;letter-spacing:.3em}
+.adult .g-in.shake{animation:a-shake .35s}
+@keyframes a-shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.adult .g-ng{margin-top:10px;min-height:28px;height:auto;font:700 17px/1.5 "M PLUS Rounded 1c",sans-serif;color:var(--red);text-align:center}
+.adult .gate.wait .g-ng{color:#7A3B00}
+.adult .g-pad{width:auto;display:grid;grid-template-columns:repeat(3,96px);gap:12px;flex:none}
+.adult .gk{height:96px;border:0;border-radius:50%;background:#EEF6FF;box-shadow:0 0 0 2px #C9DEF3 inset,0 5px 0 #B3CBE6;font:800 36px "M PLUS Rounded 1c",sans-serif;color:var(--ink);transition:transform 60ms}
+.adult .gk:active{transform:translateY(4px);box-shadow:0 0 0 2px #C9DEF3 inset,0 1px 0 #B3CBE6}
+.adult .gk.sub{font-size:19px;background:#fff}
+.adult .gk[disabled]{opacity:.35}
+body.gate-on #stage{filter:saturate(.9)}
+
+/* ---------- 文字を大きく（この人だけ） ---------- */
+.adult.big .a-main,.adult.big .a-dlg,.adult.big .a-who-in{zoom:1.22}
+.adult.big .a-dlg{max-height:calc((100vh - 32px) / 1.22);width:min(560px,calc((100vw - 32px) / 1.22))}
+.adult.big .a-title h1{font-size:28px}
+
+/* ---------- スマホ縦・低い横画面：上に小さい帯、下にタブ ---------- */
+@media (max-width:759px),(max-height:560px){
+  .a-top{height:64px;gap:8px;padding:0 10px;padding-top:env(safe-area-inset-top)}
+  .a-deco{display:none}
+  .a-title{flex:1}
+  .a-title h1{font-size:19px;overflow:hidden;text-overflow:ellipsis}
+  .a-date{font-size:13px;white-space:nowrap}
+  .a-sp,.a-big{display:none}
+  .a-chip{height:44px;padding:0 10px 0 4px;font-size:15px}
+  .a-chip img{width:36px;height:36px}
+  .a-whobtn span,.a-big span{display:none}
+  .a-whobtn{padding:0 4px}
+  .a-big{padding:0 12px}
+  .a-back{height:46px;padding:0 14px 0 4px;font-size:15px}
+  .a-back img{width:38px;height:38px}
+  .a-rail{top:auto;left:0;right:0;bottom:0;width:auto;height:calc(74px + env(safe-area-inset-bottom));flex-direction:row;justify-content:space-around;gap:0;padding:4px 4px env(safe-area-inset-bottom);
+    background:rgba(255,255,255,.96);box-shadow:0 -4px 18px rgba(30,80,150,.12);overflow:visible}
+  .adult .p-tab{width:auto;flex:1 1 0;min-width:0;min-height:66px;padding:4px 0;gap:2px;font-size:11.5px;line-height:1.15;border-radius:16px}
+  .adult .p-tab .tl{white-space:nowrap;letter-spacing:-.06em}
+  .adult .p-tab .ti{width:42px;height:42px;box-shadow:none;background:none}
+  .adult .p-tab .ti img{width:32px;height:32px}
+  .adult .p-tab.on{color:var(--blue)}
+  .adult .p-tab.on .ti{background:#E4F1FF;box-shadow:0 0 0 2px var(--blue);transform:none}
+  .a-badge{right:-2px;top:-2px;width:14px;height:14px}
+  .a-main{left:0;top:calc(64px + env(safe-area-inset-top));bottom:calc(74px + env(safe-area-inset-bottom));padding:14px 12px 28px}
+  .adult .a-card{padding:16px;border-radius:20px;margin-bottom:12px}
+  .adult .a-card h3{font-size:19px}
+  .boxes4{grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+  .boxcard{min-height:128px;padding:12px 14px;border-radius:20px}
+  .boxcard .bi{width:48px;height:48px}.boxcard .bi img{width:34px;height:34px}
+  .boxcard .ba{font-size:28px}
+  .stats{grid-template-columns:1fr 1fr}
+  .stats .stat:last-child{grid-column:1/-1}
+  .hero{grid-template-columns:1fr}
+  .k-big b{font-size:52px}
+  .bchip{width:92px;padding:10px 6px;font-size:15px}.bchip img{width:52px;height:52px}
+  .md2{grid-template-columns:1fr}
+  .ik-pair{grid-template-columns:1fr;grid-template-rows:auto 40px auto}
+  .adult .ik-old,.adult .ik-new{transform:none;padding:16px 18px}
+  .adult .ik-say{font-size:21px}
+  .ik-arrow span{transform:rotate(90deg);width:40px;height:40px}
+  .adult .ik-q{font-size:18px;padding:14px 16px}
+  .seg{display:flex;border-radius:22px}
+  .seg button{flex:1 1 auto;padding:0 14px;font-size:16px}
+  .adult .p-note{padding:14px;gap:10px}
+  .adult .p-note .n-ic{width:48px;height:48px}.adult .p-note .n-ic img{width:32px;height:32px}
+  .adult .p-note .n-b{margin-left:0;width:100%}
+  .adult .p-note .n-b .a-btn{flex:1 1 auto}
+  .rr{flex-wrap:wrap}
+  .rr .a-btn{margin-left:60px}
+  .adult .p-img{width:64px;height:64px;border-radius:16px}.adult .p-img img{width:44px;height:44px}
+  .adult .p-people{gap:12px;margin-top:18px}
+  .adult .p-person{width:calc(50vw - 30px);max-width:180px;height:186px;font-size:22px}
+  .pp-i{width:104px;height:104px}.pp-i img{width:78px;height:78px}
+  .adult .p-wt{font-size:26px}
+  .adult .gate-card{flex-direction:column;gap:12px;padding:20px 18px}
+  .g-head .piyo{width:60px;height:60px}
+  .adult .g-t{font-size:22px}
+  .adult .g-k{font-size:46px;margin-top:12px}
+  .adult .g-in{height:64px;font-size:40px;line-height:58px;margin-top:10px}
+  .adult .g-pad{grid-template-columns:repeat(3,78px);gap:10px}
+  .adult .gk{height:78px;font-size:30px}
+}
+@media (max-height:560px) and (min-width:760px){
+  .adult .gate-card{flex-direction:row}
+  .adult .g-k{font-size:40px;margin-top:6px}
+  .adult .g-pad{grid-template-columns:repeat(3,64px);gap:8px}
+  .adult .gk{height:64px;font-size:24px}
+}
+.boxes4.n2{grid-template-columns:repeat(2,1fr)}.boxes4.n3{grid-template-columns:repeat(3,1fr)}
+.a3note{margin:-4px 4px 14px;font:500 16px/1.6 "M PLUS Rounded 1c",sans-serif}
+@media (max-width:759px),(max-height:560px){.boxes4.n3{grid-template-columns:1fr 1fr}}
+
+.a-dlg .a-boxsel{display:grid;grid-template-columns:1fr 1fr}
+.a-dlg .bsel{white-space:nowrap;padding:0 10px 0 6px;font-size:16px;gap:6px}.a-dlg .bsel img{width:30px;height:30px}

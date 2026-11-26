@@ -1,0 +1,208 @@
+/* 案A「キラキラじま」— Royal Match／Clash Royale／Gardenscapes の形を写す */
+body{background:#0E3E78}
+#stage{background:linear-gradient(#3FA9FF 0%,#7CCBFF 38%,#B6E6FF 56%)}
+.rays{position:absolute;left:512px;top:300px;width:1800px;height:1800px;margin:-900px 0 0 -900px;border-radius:50%;
+  background:repeating-conic-gradient(rgba(255,255,255,.16) 0 7deg,rgba(255,255,255,0) 7deg 18deg);
+  -webkit-mask:radial-gradient(circle,#000 0 18%,transparent 52%);mask:radial-gradient(circle,#000 0 18%,transparent 52%);
+  animation:spin 80s linear infinite}
+.cloud{position:absolute;opacity:.96;animation:drift 14s ease-in-out infinite alternate}
+.sea{position:absolute;left:0;right:0;top:360px;bottom:0;background:linear-gradient(#5FD6F2 0%,#2EC4E6 25%,#1A9FD6 100%)}
+.sea::before{content:"";position:absolute;inset:0;opacity:.5;
+  background:radial-gradient(ellipse 26px 5px at 50% 50%,rgba(255,255,255,.9) 60%,transparent 64%) 0 0/140px 60px,
+             radial-gradient(ellipse 18px 4px at 50% 50%,rgba(255,255,255,.8) 60%,transparent 64%) 70px 30px/140px 60px}
+.ov{position:absolute;border-radius:50%}
+.foam{left:24px;top:168px;width:976px;height:548px;background:rgba(255,255,255,.55);animation:glowpulse 3.4s ease-in-out infinite}
+.sand{left:44px;top:182px;width:936px;height:516px;background:radial-gradient(ellipse at 50% 35%,#FFF0C4 40%,#FFE3A3 66%,#F2C878 100%);box-shadow:inset 0 -10px 0 rgba(201,139,79,.25)}
+.cliff{left:92px;top:214px;width:840px;height:440px;background:linear-gradient(#B4743C,#8C5426)}
+.grass{left:92px;top:190px;width:840px;height:430px;
+  background:radial-gradient(ellipse 60% 50% at 38% 30%,#A6EC6E 0%,rgba(166,236,110,0) 70%),
+             radial-gradient(circle at 20% 70%,rgba(79,179,58,.35) 0 2px,transparent 3px) 0 0/34px 30px,
+             radial-gradient(circle at 70% 30%,rgba(255,255,255,.25) 0 2px,transparent 3px) 0 0/40px 36px,
+             linear-gradient(#86DE5A,#6CCB45);
+  box-shadow:inset 0 6px 0 rgba(255,255,255,.35),inset 0 -14px 0 rgba(46,140,30,.35)}
+.path{position:absolute;left:0;top:0;pointer-events:none}
+.deco{position:absolute;pointer-events:none}
+.deco.sh::after{content:"";position:absolute;left:18%;right:18%;bottom:-2px;height:14%;border-radius:50%;background:rgba(30,60,20,.22);z-index:-1}
+.bob{animation:bob 2.4s ease-in-out infinite}
+.sway{animation:fuwa 3s ease-in-out infinite;transform-origin:50% 100%}
+
+/* ---- ゲーム型の厚いボタン（r_gameui 3-1 C の値） ---- */
+.btn-c{position:relative;border-radius:24px;border:3px solid #6B3A00;background:linear-gradient(#FFE14D,#FFB800);
+  box-shadow:0 6px 0 #C77A00,0 9px 0 #6B3A00,0 14px 14px rgba(0,0,0,.25);transition:transform 80ms,box-shadow 80ms}
+.btn-c::before{content:"";position:absolute;left:8%;right:8%;top:4px;height:38%;border-radius:16px;background:rgba(255,255,255,.45);pointer-events:none}
+.btn-c:active{transform:translateY(6px);box-shadow:0 0 0 #C77A00,0 3px 0 #6B3A00,0 4px 6px rgba(0,0,0,.25)}
+.btn-c.green{border-color:#1F4D0A;background:linear-gradient(#8EE03A,#4CBF1A);box-shadow:0 6px 0 #2E8A0E,0 9px 0 #1F4D0A,0 14px 14px rgba(0,0,0,.25)}
+.btn-c.green:active{box-shadow:0 0 0 #2E8A0E,0 3px 0 #1F4D0A,0 4px 6px rgba(0,0,0,.25)}
+.btn-c.blue{border-color:#0A3D6B;background:linear-gradient(#5CC8FF,#1E9BF0);box-shadow:0 6px 0 #0B6CB8,0 9px 0 #0A3D6B,0 14px 14px rgba(0,0,0,.25)}
+.btn-c.blue:active{box-shadow:0 0 0 #0B6CB8,0 3px 0 #0A3D6B,0 4px 6px rgba(0,0,0,.25)}
+/* 縁取り＋影の文字（r_gameui 3-3） */
+.tt{color:#fff;-webkit-text-stroke:4.5px #5A2D0C;paint-order:stroke fill;text-shadow:0 4px 0 #5A2D0C;font-weight:900}
+.tt.y{color:#FFE14D;-webkit-text-stroke-color:#7A3B00;text-shadow:0 4px 0 #7A3B00}
+.tt.n{-webkit-text-stroke-color:#1E2A4A;text-shadow:0 4px 0 #1E2A4A}
+.tt.g{-webkit-text-stroke-color:#1F4D0A;text-shadow:0 4px 0 #1F4D0A}
+.tt.b{-webkit-text-stroke-color:#0A3D6B;text-shadow:0 4px 0 #0A3D6B}
+
+/* ---- 上の帯 ---- */
+.portrait{position:absolute;left:18px;top:12px;width:120px;height:120px;border-radius:50%;
+  background:radial-gradient(circle at 50% 35%,#7FD3FF,#2C8FE8);border:5px solid #FFE14D;
+  box-shadow:0 0 0 4px #6B3A00,0 7px 0 4px #6B3A00,0 12px 14px rgba(0,0,0,.25);overflow:visible}
+.portrait .clip{position:absolute;inset:0;border-radius:50%;overflow:hidden}
+.portrait .piyo{position:absolute;width:132px;height:132px;left:-11px;top:6px}
+.portrait .spk-b{position:absolute;right:-10px;bottom:-6px;width:48px;height:48px;border-radius:50%;background:linear-gradient(#5CC8FF,#1E9BF0);border:3px solid #0A3D6B;box-shadow:0 3px 0 #0A3D6B;display:flex;align-items:center;justify-content:center}
+.portrait .spk-b img{width:32px}
+.portrait:active{transform:scale(.95)}
+.bubble{position:absolute;left:156px;top:30px;padding:16px 26px;background:#fff;border:3px solid #1E2A4A;border-radius:26px;
+  font:900 28px/1.2 "M PLUS Rounded 1c","Rounded Mplus 1c";color:#3B2A1A;box-shadow:0 5px 0 #1E2A4A,0 10px 12px rgba(0,0,0,.18);white-space:nowrap}
+.bubble::before{content:"";position:absolute;left:-17px;top:30px;border:13px solid transparent;border-right:17px solid #1E2A4A;border-left:0}
+.bubble::after{content:"";position:absolute;left:-11px;top:33px;border:10px solid transparent;border-right:13px solid #fff;border-left:0}
+.pill{position:absolute;height:48px;border-radius:9999px;background:rgba(14,40,90,.72);border:3px solid #0A2350;
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.18),0 4px 0 rgba(10,35,80,.5);display:flex;align-items:center;padding:0 20px 0 58px;
+  font:900 28px/1 "M PLUS Rounded 1c","Rounded Mplus 1c";color:#fff;-webkit-text-stroke:4px #0A2350;paint-order:stroke fill}
+.pill img{position:absolute;left:-16px;top:-14px;width:68px;filter:drop-shadow(0 3px 0 rgba(0,0,0,.25))}
+.pill small{font-size:17px;margin-left:4px}
+.parent{position:absolute;right:6px;top:6px;width:110px;height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.parent .k{width:64px;height:64px;border-radius:20px;background:linear-gradient(#E7EEF7,#B9C7D8);border:3px solid #2C3E5C;box-shadow:0 4px 0 #2C3E5C;display:flex;align-items:center;justify-content:center}
+.parent .k img{width:40px}
+.parent span{font:900 15px/1 "M PLUS Rounded 1c","Rounded Mplus 1c";color:#fff;-webkit-text-stroke:3px #0A2350;paint-order:stroke fill}
+
+/* ---- 建物（押すと今日の3つに入る） ---- */
+.bld{position:absolute;width:200px;height:226px}
+.bld .gsh{position:absolute;left:30px;right:30px;top:150px;height:30px;border-radius:50%;background:rgba(30,70,20,.28)}
+.bld .house{position:absolute;left:36px;top:40px;width:128px;filter:drop-shadow(0 4px 0 rgba(0,0,0,.12))}
+.bld .mark{position:absolute;left:66px;top:-26px;width:68px;height:68px;border-radius:50%;background:#fff;border:4px solid var(--c);
+  box-shadow:0 4px 0 var(--d),0 8px 10px rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center;animation:bob 2.2s ease-in-out infinite}
+.bld .mark img{width:50px}
+.bld .mark::after{content:"";position:absolute;bottom:-14px;left:50%;margin-left:-9px;border:9px solid transparent;border-top:10px solid var(--c);border-bottom:0}
+.bld .plate{position:absolute;left:50%;bottom:0;transform:translateX(-50%);padding:6px 20px 8px;border-radius:16px;white-space:nowrap;
+  background:linear-gradient(var(--l),var(--c));border:3px solid var(--o);box-shadow:0 4px 0 var(--o),0 7px 8px rgba(0,0,0,.2);
+  font:900 26px/1 "M PLUS Rounded 1c","Rounded Mplus 1c";color:#fff;-webkit-text-stroke:4px var(--o);paint-order:stroke fill}
+.bld .plate::before{content:"";position:absolute;left:10px;right:10px;top:3px;height:40%;border-radius:10px;background:rgba(255,255,255,.35)}
+.bld .num{position:absolute;right:16px;top:30px;width:52px;height:52px;border-radius:50%;background:linear-gradient(#FFE14D,#FFB800);border:3px solid #6B3A00;
+  box-shadow:0 4px 0 #6B3A00;display:none;align-items:center;justify-content:center;font:900 30px/1 "M PLUS Rounded 1c","Rounded Mplus 1c";color:#fff;-webkit-text-stroke:5px #6B3A00;paint-order:stroke fill}
+.bld.on .num{display:flex}
+.bld:active .house{transform:scale(.96,.94);transform-origin:50% 100%}
+.bld .inner{position:absolute;inset:0;transform-origin:50% 80%}
+
+/* ---- 今日の3つ と ぼうけん ---- */
+.plank{position:absolute;left:347px;top:428px;width:330px;height:100px;border-radius:26px;background:linear-gradient(#FFF7E0,#FFE9B0);
+  border:4px solid #7A4A1C;box-shadow:inset 0 0 0 3px #fff,0 5px 0 #7A4A1C,0 10px 12px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;gap:18px}
+.plank .cap{position:absolute;left:50%;top:-20px;transform:translateX(-50%);padding:4px 16px 6px;border-radius:12px;background:linear-gradient(#5CC8FF,#1E9BF0);border:3px solid #0A3D6B;
+  font:900 18px/1 "M PLUS Rounded 1c","Rounded Mplus 1c";color:#fff;-webkit-text-stroke:4px #0A3D6B;paint-order:stroke fill;white-space:nowrap;box-shadow:0 3px 0 #0A3D6B}
+.slot{width:72px;height:72px;border-radius:50%;background:rgba(122,74,28,.12);border:3px dashed rgba(122,74,28,.45);display:flex;align-items:center;justify-content:center;
+  font:900 30px/1 "M PLUS Rounded 1c";color:rgba(122,74,28,.4);margin-top:8px}
+.slot.on{background:#fff;border:4px solid var(--c);box-shadow:0 4px 0 var(--d)}
+.slot img{width:52px}
+.go{position:absolute;left:347px;top:542px;width:330px;height:112px;display:flex;align-items:center;justify-content:center;gap:14px;font-size:38px}
+.go .tri{width:0;height:0;border-left:30px solid #fff;border-top:19px solid transparent;border-bottom:19px solid transparent;filter:drop-shadow(0 0 0 #7A3B00) drop-shadow(3px 0 0 #7A3B00) drop-shadow(-3px 0 0 #7A3B00) drop-shadow(0 3px 0 #7A3B00) drop-shadow(0 -3px 0 #7A3B00)}
+.go.wait::after{animation:none;opacity:0}
+.go.ready{animation:breathe 1.4s ease-in-out infinite}
+
+.tree{position:absolute;left:372px;top:148px;width:280px;height:280px}
+.tree>img.t{width:100%;filter:drop-shadow(0 6px 0 rgba(30,80,20,.25))}
+.tree .fr{position:absolute;width:44px;filter:drop-shadow(0 2px 0 rgba(0,0,0,.15))}
+.tree .tag{position:absolute;left:50%;top:228px;transform:translateX(-50%);}
+
+/* ===== 1000円を分ける ===== */
+.back{position:absolute;left:16px;top:14px;width:110px;height:110px;display:flex;align-items:center;justify-content:center}
+.back .ar{width:46px;height:46px;border-left:14px solid #fff;border-bottom:14px solid #fff;border-radius:6px;transform:translateX(8px) rotate(45deg);filter:drop-shadow(0 3px 0 #0A3D6B)}
+.ribbon{position:absolute;left:50%;transform:translateX(-50%);height:76px;padding:0 54px;display:flex;align-items:center;white-space:nowrap;
+  background:linear-gradient(#FF7A6B,#F2413A);border:4px solid #5E0F0C;border-radius:18px;box-shadow:inset 0 5px 0 rgba(255,255,255,.35),0 6px 0 #5E0F0C,0 12px 14px rgba(0,0,0,.25);
+  font:900 36px/1 "M PLUS Rounded 1c","Rounded Mplus 1c";color:#fff;-webkit-text-stroke:5px #5E0F0C;paint-order:stroke fill;text-shadow:0 4px 0 #5E0F0C}
+.ribbon::before,.ribbon::after{content:"";position:absolute;top:18px;width:46px;height:60px;background:#C42A24;border:4px solid #5E0F0C;z-index:-1}
+.ribbon::before{left:-40px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,30% 50%)}
+.ribbon::after{right:-40px;clip-path:polygon(0 0,100% 0,70% 50%,100% 100%,0 100%)}
+.goal{position:absolute;right:14px;top:104px;width:300px;height:118px;border-radius:24px;background:#FFF7E0;border:4px solid #0A3D6B;
+  box-shadow:inset 0 0 0 3px #fff,0 5px 0 #0A3D6B,0 10px 12px rgba(0,0,0,.25)}
+.goal .toy{position:absolute;left:-18px;top:-6px;width:110px;filter:drop-shadow(0 4px 0 rgba(0,0,0,.18))}
+.goal .t1{position:absolute;left:96px;top:14px;font:900 18px/1 "M PLUS Rounded 1c","Rounded Mplus 1c";color:#6B4A2A}
+.goal .t2{position:absolute;left:96px;top:36px;font:900 30px/1.1 "M PLUS Rounded 1c","Rounded Mplus 1c";color:#0A3D6B;white-space:nowrap}
+.goal .t2 b{font-size:40px;color:#1E9BF0;-webkit-text-stroke:5px #0A3D6B;paint-order:stroke fill;text-shadow:0 3px 0 #0A3D6B;color:#fff}
+.bar{position:absolute;left:96px;right:16px;bottom:14px;height:24px;border-radius:9999px;background:#D7C9A8;border:3px solid #0A3D6B;overflow:hidden}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:9999px;background:linear-gradient(#8EE03A,#4CBF1A);transition:width .8s cubic-bezier(.3,.7,.4,1.2)}
+.bar i::after{content:"";position:absolute;left:6px;right:6px;top:3px;height:35%;border-radius:9999px;background:rgba(255,255,255,.45)}
+.bar.full i{background:linear-gradient(#FFE14D,#FFB800);box-shadow:0 0 14px #FFE14D}
+
+.tray{position:absolute;left:184px;top:150px;width:656px;height:272px;border-radius:34px;background:linear-gradient(#C98B4F,#A66A33);border:4px solid #5A2D0C;
+  box-shadow:inset 0 6px 0 rgba(255,255,255,.25),0 7px 0 #5A2D0C,0 14px 16px rgba(0,0,0,.28);display:grid;grid-template-columns:repeat(5,112px);gap:14px 12px;padding:20px 20px;align-content:center}
+.tray::before{content:"";position:absolute;inset:12px;border-radius:24px;background:linear-gradient(#2F8C62,#25714F);box-shadow:inset 0 5px 10px rgba(0,0,0,.35)}
+.cell{position:relative;width:112px;height:112px;border-radius:50%;background:rgba(0,0,0,.18);box-shadow:inset 0 4px 6px rgba(0,0,0,.3)}
+.helper{position:absolute;left:4px;top:262px;width:176px;height:176px}
+.hint{position:absolute;left:10px;top:156px;width:170px;padding:10px 12px;background:#fff;border:3px solid #1E2A4A;border-radius:20px;box-shadow:0 4px 0 #1E2A4A;
+  font:900 19px/1.3 "M PLUS Rounded 1c","Rounded Mplus 1c";color:#3B2A1A;text-align:center}
+.hint::after{content:"";position:absolute;left:70px;bottom:-15px;border:12px solid transparent;border-top:14px solid #1E2A4A;border-bottom:0}
+.left{position:absolute;left:850px;top:250px;width:160px;text-align:center}
+.left .l1{font:900 20px/1 "M PLUS Rounded 1c","Rounded Mplus 1c";color:#fff;-webkit-text-stroke:4px #0A3D6B;paint-order:stroke fill}
+.left .l2{font:900 44px/1.2 "M PLUS Rounded 1c","Rounded Mplus 1c";color:#fff;-webkit-text-stroke:7px #0A3D6B;paint-order:stroke fill;text-shadow:0 4px 0 #0A3D6B}
+
+.boxes{position:absolute;left:30px;right:30px;top:440px;height:216px;display:flex;gap:16px}
+.box{position:relative;flex:1;height:216px}
+.box .body{position:absolute;inset:0;border-radius:26px;background:linear-gradient(#FFFDF5,#FFF1C9);border:4px solid var(--o);
+  box-shadow:inset 0 0 0 3px #fff,0 7px 0 var(--o),0 14px 14px rgba(0,0,0,.25);transform-origin:50% 100%}
+.box .head{position:absolute;left:-4px;right:-4px;top:-4px;height:56px;border-radius:26px 26px 12px 12px;background:linear-gradient(var(--l),var(--c));border:4px solid var(--o);
+  display:flex;align-items:center;justify-content:center;font:900 31px/1 "M PLUS Rounded 1c","Rounded Mplus 1c";color:#fff;-webkit-text-stroke:4.5px var(--o);paint-order:stroke fill;text-shadow:0 3px 0 var(--o)}
+.box .head::before{content:"";position:absolute;left:10px;right:10px;top:3px;height:36%;border-radius:12px;background:rgba(255,255,255,.35)}
+.box .ic{position:absolute;left:12px;top:64px;width:100px;filter:drop-shadow(0 4px 0 rgba(0,0,0,.15))}
+.box .mouth{position:absolute;left:50%;margin-left:-35px;top:80px;width:70px;height:70px}
+.box .n{position:absolute;left:0;right:0;top:176px;text-align:center;font:900 30px/1 "M PLUS Rounded 1c","Rounded Mplus 1c";color:#fff;-webkit-text-stroke:4.5px var(--o);paint-order:stroke fill;text-shadow:0 3px 0 var(--o)}
+.box.invite .body{animation:bob 1s ease-in-out infinite}
+.bump{animation:popin .3s cubic-bezier(.34,1.56,.64,1)}
+.done{position:absolute;left:50%;top:180px;transform:translateX(-50%);display:none;flex-direction:column;align-items:center;gap:16px;z-index:40}
+.done.on{display:flex;animation:popin .32s cubic-bezier(.34,1.56,.64,1)}
+
+/* ===== ごほうび ===== */
+.glow{position:absolute;left:512px;top:300px;width:620px;height:620px;margin:-310px 0 0 -310px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,250,200,.95) 0,rgba(255,236,140,.6) 30%,rgba(255,220,90,0) 66%);opacity:0;transition:opacity .6s}
+.rays.big{-webkit-mask:radial-gradient(circle,#000 0 10%,transparent 40%);mask:radial-gradient(circle,#000 0 10%,transparent 40%);opacity:0;transition:opacity .6s;animation-duration:24s;
+  background:repeating-conic-gradient(rgba(255,247,190,.65) 0 8deg,rgba(255,255,255,0) 8deg 20deg)}
+body:not([data-phase=idle]) .glow,body:not([data-phase=idle]) .rays.big{opacity:1}
+.hill{left:150px;top:470px;width:724px;height:340px;background:radial-gradient(ellipse 60% 40% at 40% 20%,#A6EC6E 0,rgba(166,236,110,0) 70%),linear-gradient(#86DE5A,#5DBB3A);
+  box-shadow:inset 0 6px 0 rgba(255,255,255,.35)}
+#rtree{position:absolute;left:327px;top:156px;width:370px;height:370px}
+#rtree .vtree{filter:drop-shadow(0 8px 0 rgba(30,80,20,.2))}
+#rtree .fr{position:absolute;width:110px;height:110px;display:flex;align-items:center;justify-content:center}
+#rtree .fr img{width:70px;filter:drop-shadow(0 3px 0 rgba(0,0,0,.2))}
+#rtree .leaf{position:absolute;width:60px;filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 10px rgba(255,255,160,.9));animation:fuwa 3s ease-in-out infinite}
+#plot{position:absolute;left:744px;top:400px;width:200px;height:170px}
+#plot .dirt{position:absolute;left:40px;right:40px;bottom:6px;height:38px;border-radius:50%;background:radial-gradient(ellipse at 50% 30%,#B57A42,#7A4A1C);box-shadow:0 4px 0 #5A2D0C}
+#plot .sprout{position:absolute;left:62px;bottom:20px;width:76px}
+#plot .sap{position:absolute;left:20px;bottom:6px;width:160px;height:160px}
+#plot .mini{position:absolute;width:40px}
+.sumcard{position:absolute;left:24px;top:150px;width:230px;padding:16px 10px 18px;border-radius:24px;background:#FFF7E0;border:4px solid #1F4D0A;
+  box-shadow:inset 0 0 0 3px #fff,0 5px 0 #1F4D0A,0 10px 12px rgba(0,0,0,.25);text-align:center}
+.sumcard .h{font:900 20px/1.2 "M PLUS Rounded 1c","Rounded Mplus 1c";color:#1F4D0A}
+.sumcard .v{font:900 52px/1.1 "M PLUS Rounded 1c","Rounded Mplus 1c";color:#fff;-webkit-text-stroke:6px #1F4D0A;paint-order:stroke fill;text-shadow:0 4px 0 #1F4D0A}
+.sumcard .v small{font-size:26px;-webkit-text-stroke-width:5px}
+.capwrap{position:absolute;left:0;right:0;top:112px;display:flex;justify-content:center;z-index:30;pointer-events:none}
+.cap{position:relative;white-space:nowrap;padding:12px 30px;background:#fff;border:3px solid #1E2A4A;border-radius:24px;
+  box-shadow:0 5px 0 #1E2A4A,0 10px 12px rgba(0,0,0,.18);font:900 28px/1.2 "M PLUS Rounded 1c","Rounded Mplus 1c";color:#3B2A1A;z-index:30}
+.skip{position:absolute;right:14px;top:14px;width:150px;height:110px;display:flex;align-items:center;justify-content:center;font-size:26px}
+
+.float{position:absolute;z-index:85;pointer-events:none;font:900 34px/1 'M PLUS Rounded 1c','Rounded Mplus 1c';color:#FFE14D;-webkit-text-stroke:6px #7A3B00;paint-order:stroke fill;text-shadow:0 3px 0 #7A3B00;white-space:nowrap}
+
+/* v2: 建物の草の台・広場・おかねの家 */
+.bld .ped{position:absolute;left:22px;right:22px;top:128px;height:52px;border-radius:50%;background:linear-gradient(#9BE86B,#5DBB3A);box-shadow:0 8px 0 #8C5426,0 12px 10px rgba(30,60,20,.25),inset 0 4px 0 rgba(255,255,255,.4)}
+.bld .gsh{display:none}
+.bld.money{width:240px}
+.bld.money .pig{position:absolute;left:8px;top:58px;width:150px;height:135px;transform-origin:50% 100%}
+.bld.money .otree{position:absolute;left:118px;top:-8px;width:120px;height:160px}
+.bld.money .ped{left:10px;right:10px}
+.bld.money .mark{left:86px}
+.pigcoin{position:absolute;left:62px;top:36px;width:40px!important;height:40px!important;opacity:0;pointer-events:none}
+.pigcoin::before{font-size:13px!important}
+.pigcoin.once{animation:drop 1s ease-in 1 forwards}
+@keyframes drop{0%{transform:translateY(-40px) rotate(-20deg);opacity:0}20%{opacity:1}75%{transform:translateY(22px) rotate(0);opacity:1}100%{transform:translateY(30px) scaleY(.3);opacity:0}}
+.plaza{position:absolute;left:402px;top:262px;width:220px;height:110px;border-radius:50%;background:radial-gradient(ellipse at 45% 35%,#FFF3D0,#F4D9A0 70%,#E3BE78);box-shadow:inset 0 -6px 0 rgba(170,120,60,.3),0 6px 0 rgba(140,90,40,.35)}
+.center-me{position:absolute;left:452px;top:178px;width:120px;height:120px}
+.say-top{position:absolute;left:0;right:0;top:22px;display:flex;justify-content:center;pointer-events:none}
+.say-top .bubble{position:relative;left:auto;top:auto}
+.say-top .bubble::before{left:50%;top:auto;bottom:-17px;margin-left:-13px;border:13px solid transparent;border-top:17px solid #1E2A4A;border-bottom:0}
+.say-top .bubble::after{left:50%;top:auto;bottom:-11px;margin-left:-10px;border:10px solid transparent;border-top:13px solid #fff;border-bottom:0}
+/* 箱の中身 */
+.box .cont{position:absolute;left:50%;margin-left:-60px;top:58px;width:120px;height:114px}
+.box .cont .grow{position:absolute;left:6px;bottom:0;width:108px}
+.box .cont .jar{left:15px;bottom:2px;width:90px;height:110px}
+.box .cont .seed{position:absolute;left:10px;bottom:0;width:100px;transition:opacity .3s}
+.box .cont .sapl{left:-6px;bottom:-4px;width:132px;height:132px}
+.btn-c.listen .sp{width:76px;height:76px;background:radial-gradient(circle at 40% 30%,#fff,#E3F2FF);box-shadow:inset 0 -4px 0 rgba(10,61,107,.18)}
+.btn-c.listen img{width:52px}
+.box[data-k=tsukau] .bagcoins{left:4px;right:44px;top:8px}

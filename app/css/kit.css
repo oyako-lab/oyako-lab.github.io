@@ -1,0 +1,114 @@
+/* 共通の部品（3案で共有）: 舞台・ひよこ・100円玉・キラキラ・ぷるん */
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{width:100%;height:100%;overflow:hidden}
+body{display:flex;align-items:center;justify-content:center;font-family:"M PLUS Rounded 1c","Rounded Mplus 1c",sans-serif;-webkit-font-smoothing:antialiased}
+#stage{position:relative;width:1024px;height:768px;overflow:hidden;flex:none;transform-origin:50% 50%}
+img{display:block;pointer-events:none;-webkit-user-drag:none}
+button{font:inherit;border:0;background:none;cursor:pointer;color:inherit}
+.abs{position:absolute}
+.lic{position:absolute;right:8px;bottom:4px;font:500 9px/1 "M PLUS Rounded 1c","Rounded Mplus 1c",sans-serif;opacity:.55;z-index:50;pointer-events:none}
+
+/* ---------- 動き（r_gameui 3-6 をそのまま） ---------- */
+@keyframes purun{0%{transform:scale(1.15,.85)}30%{transform:scale(.92,1.10)}60%{transform:scale(1.04,.97)}100%{transform:scale(1,1)}}
+.purun{animation:purun 450ms cubic-bezier(.3,.7,.4,1.5);transform-origin:50% 100%}
+@keyframes fuwa{0%,100%{transform:rotate(3deg)}33%{transform:rotate(-2deg)}66%{transform:rotate(1deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.04,.95)}}
+@keyframes popin{0%{transform:scale(.9);opacity:0}60%{transform:scale(1.06);opacity:1}100%{transform:scale(1)}}
+@keyframes wiggle{0%,100%{transform:rotate(0)}20%{transform:rotate(-4deg)}40%{transform:rotate(4deg)}60%{transform:rotate(-2deg)}80%{transform:rotate(2deg)}}
+@keyframes shine{0%{left:-60%}22%,100%{left:130%}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(60px)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes glowpulse{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
+
+/* ---------- 光の帯（主役ボタンに2〜3秒ごと） ---------- */
+.sweep{position:relative;overflow:hidden}
+.sweep::after{content:"";position:absolute;top:-20%;bottom:-20%;width:34%;left:-60%;transform:skewX(-20deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);animation:shine 2.6s ease-in-out infinite;pointer-events:none}
+
+/* ---------- たねぴよ（Fluent baby chick + seedling、目とほっぺは CSS） ---------- */
+.piyo{position:relative;width:200px;height:200px;flex:none}
+.piyo>img.body{position:absolute;inset:0;width:100%;height:100%}
+.piyo>img.sprout{position:absolute;width:34%;left:46%;top:-9%;transform:rotate(14deg);transform-origin:50% 100%;animation:fuwa 3s ease-in-out infinite}
+.piyo i{position:absolute;display:block;border-radius:50%}
+.piyo .cv{width:6.2%;height:6.2%;top:26.6%;filter:blur(.6px)}
+.piyo .cv.l{left:35.6%;background:#EBBB40}.piyo .cv.r{left:57.8%;background:#FFE866}
+.piyo .eye{width:7.4%;height:9.4%;top:27%;background:#2B1D2A;animation:blink 4.2s infinite;transform-origin:50% 60%}
+.piyo .eye.l{left:34%}.piyo .eye.r{left:57.4%}
+.piyo .eye::before{content:"";position:absolute;width:42%;height:34%;left:14%;top:12%;background:#fff;border-radius:50%}
+.piyo .eye::after{content:"";position:absolute;width:18%;height:15%;left:58%;top:58%;background:#fff;border-radius:50%;opacity:.9}
+.piyo .ck{width:11%;height:6%;top:37%;background:#FF7A9A;opacity:.5;filter:blur(1.5px)}
+.piyo .ck.l{left:24%}.piyo .ck.r{left:65%}
+.piyo .shadow{position:absolute;left:24%;right:24%;bottom:2%;height:7%;background:rgba(40,30,80,.18);border-radius:50%;z-index:-1}
+.piyo.happy .eye{height:5%;top:29.5%;background:none;border:solid #2B1D2A;border-width:.55em .55em 0 .55em;border-radius:50% 50% 0 0;animation:none;font-size:clamp(2px,.7vw,7px)}
+.piyo.happy .eye::before,.piyo.happy .eye::after{display:none}
+.piyo.idle{animation:breathe 2.6s ease-in-out infinite;transform-origin:50% 95%}
+
+/* ---------- 100円玉（立体：ぎざぎざの縁・彫った輪・つや・光が流れる） ---------- */
+.c100{position:relative;width:112px;height:112px;border-radius:50%;flex:none;overflow:hidden;
+  background:
+    radial-gradient(circle at 50% 50%,transparent 0 38px,rgba(120,118,112,.55) 38px 39.5px,rgba(255,255,255,.9) 39.5px 41px,transparent 41px),
+    radial-gradient(circle at 34% 26%,#FFFFFF 0 6%,#F7F6F2 14%,#E2E0DA 42%,#C4C1BA 72%,#A9A59D 100%) center/86% 86% no-repeat,
+    repeating-conic-gradient(#B9B5AD 0 3deg,#F2F0EA 3deg 6deg);
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.7),inset 0 -4px 6px rgba(70,60,40,.25),
+             0 6px 0 #8F8A80,0 8px 0 #6E6A61,0 14px 14px rgba(40,30,20,.28)}
+.c100::before{content:"100";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font:900 36px/1 "M PLUS Rounded 1c","Rounded Mplus 1c",sans-serif;letter-spacing:-.02em;color:#A39F96;
+  text-shadow:0 -1.5px 0 rgba(80,70,55,.5),0 1.5px 0 #FFFFFF}
+.c100::after{content:"";position:absolute;top:-20%;bottom:-20%;width:30%;left:-50%;transform:skewX(-22deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.85),transparent);animation:coinshine 3.2s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes coinshine{0%{left:-50%}25%,100%{left:130%}}
+.coin{position:absolute;inset:0;cursor:pointer;touch-action:none;z-index:2;border-radius:50%;transition:transform .25s cubic-bezier(.3,.7,.4,1.5),opacity .15s}
+.coin.sel{transform:translateY(-14px) scale(1.15);z-index:5;animation:coinsway 1.2s ease-in-out infinite}
+@keyframes coinsway{0%,100%{rotate:-4deg}50%{rotate:4deg}}
+.coin.sel::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:5px solid #FFE14D;box-shadow:0 0 18px 4px rgba(255,225,77,.85);pointer-events:none}
+.coin.sel .c100{box-shadow:inset 0 0 0 2px rgba(255,255,255,.7),inset 0 -4px 6px rgba(70,60,40,.25),0 6px 0 #8F8A80,0 8px 0 #6E6A61,0 26px 18px rgba(40,30,20,.3)}
+.coin.drag{transition:none;z-index:20;animation:none}
+.coin.gone{opacity:0;pointer-events:none}
+/* ビン（ためる）：入れると中に硬貨が積もる */
+.jar{position:absolute;width:86px;height:104px}
+.jar .lid{position:absolute;left:10px;right:10px;top:0;height:18px;border-radius:7px;background:linear-gradient(#CFE3F2,#8FB1CC);box-shadow:inset 0 3px 0 rgba(255,255,255,.7),0 3px 0 #6F93B0}
+.jar .glass{position:absolute;left:0;right:0;top:14px;bottom:0;border-radius:18px 18px 26px 26px;background:linear-gradient(90deg,rgba(190,235,255,.55),rgba(230,250,255,.25) 40%,rgba(170,220,250,.5));
+  box-shadow:inset 0 0 0 3px rgba(255,255,255,.85),inset 0 -6px 10px rgba(80,160,210,.25),0 4px 0 rgba(80,140,190,.35);overflow:hidden}
+.jar .glass::after{content:"";position:absolute;left:12px;top:10px;width:10px;height:58%;border-radius:9px;background:rgba(255,255,255,.75)}
+.jar .stack{position:absolute;left:8px;right:8px;bottom:6px;display:flex;flex-direction:column-reverse;align-items:center}
+.disc{display:block;width:64px;height:16px;border-radius:50%;margin-top:-7px;flex:none;
+  background:linear-gradient(#FFFFFF,#D7D4CC 55%,#A9A59D);box-shadow:0 3px 0 #8F8A80}
+.disc:nth-child(even){transform:translateX(3px)}.disc:nth-child(3n){transform:translateX(-3px)}
+/* 中身が増える（つかう・ふやす・わける） */
+.grow{transform-origin:50% 100%;transition:scale .5s cubic-bezier(.3,.7,.4,1.5)}
+.box .grow{scale:calc(.88 + var(--n,0)*.03)}
+.box .sapl{position:absolute;opacity:0;scale:calc(.5 + var(--n,0)*.07);transform-origin:50% 100%;transition:scale .5s cubic-bezier(.3,.7,.4,1.5),opacity .3s}
+.box.has .sapl{opacity:1}.box.has .seed{opacity:0}
+/* とばす：押せる広さは110px、見た目は小さく控えめ */
+.skipq{position:absolute;right:6px;top:6px;width:110px;height:110px;display:flex;align-items:flex-start;justify-content:flex-end;padding:14px 10px 0 0}
+.skipq span{padding:8px 14px;border-radius:9999px;background:rgba(255,255,255,.72);color:rgba(60,60,80,.75);font:800 16px/1 "M PLUS Rounded 1c","Rounded Mplus 1c",sans-serif}
+.skipq:active span{background:#fff}
+/* つぼみ（実になる前） */
+.bud{position:absolute;width:40px;filter:drop-shadow(0 2px 0 rgba(0,0,0,.12));animation:fuwa 3s ease-in-out infinite}
+
+/* ---------- キラキラ・粒 ---------- */
+.spk{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;pointer-events:none;z-index:80;
+  clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
+.dot{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;pointer-events:none;z-index:80}
+.flyer{position:absolute;left:0;top:0;z-index:90;pointer-events:none;will-change:transform}
+.c100.mini{width:52px;height:52px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),0 3px 0 #8F8A80,0 4px 0 #6E6A61;
+  background:radial-gradient(circle at 34% 26%,#FFFFFF 0 6%,#F7F6F2 14%,#E2E0DA 42%,#C4C1BA 72%,#A9A59D 100%) center/84% 84% no-repeat,repeating-conic-gradient(#B9B5AD 0 4deg,#F2F0EA 4deg 8deg)}
+.c100.mini::before{font-size:17px;text-shadow:0 -1px 0 rgba(80,70,55,.45),0 1px 0 #fff}
+
+/* もう一回きく（どの画面も左上の同じ位置・110px） */
+.listen{position:absolute;left:12px;top:12px;width:110px;height:110px;z-index:40;display:flex;align-items:center;justify-content:center}
+.listen .sp{width:92px;height:92px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.listen img{width:58px}
+.listen.talking .sp{animation:purun 450ms cubic-bezier(.3,.7,.4,1.5)}
+/* つかう：袋の口から硬貨がのぞく・わける：ハートとリボンが光る */
+.bagcoins{position:absolute;left:24px;right:24px;top:2px;height:40px;display:flex;justify-content:center;align-items:flex-end;pointer-events:none}
+.bagcoins .disc{width:40px;height:11px;margin:0 -8px;margin-top:0}
+.bagcoins .disc:nth-child(n){transform:rotate(-12deg)}.bagcoins .disc:nth-child(even){transform:rotate(14deg) translateY(-4px)}
+.box[data-k=tsukau] .grow{transform-origin:50% 100%}
+.box[data-k=tsukau].has .grow{filter:drop-shadow(0 0 0 transparent)}
+.gheart{position:absolute;right:-2px;top:-6px;width:44px;opacity:0;scale:calc(.6 + var(--n,0)*.08);transition:scale .4s cubic-bezier(.3,.7,.4,1.5),opacity .3s;animation:bob 1.6s ease-in-out infinite}
+.box.has .gheart{opacity:1}
+.box[data-k=wakeru].has .grow{animation:giftglow 1.6s ease-in-out infinite}
+@keyframes giftglow{0%,100%{filter:drop-shadow(0 0 0 rgba(255,210,90,0))}50%{filter:drop-shadow(0 0 12px rgba(255,210,90,.95))}}
